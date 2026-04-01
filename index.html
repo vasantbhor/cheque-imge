@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheque Manager - Premium Bank Image View</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Manage and view cheque images by bank name with ease on PC and mobile.">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Cheque<span>Manager</span></h1>
+            <nav id="main-nav">
+                <button class="nav-btn active" data-tab="view" id="nav-view">View Cheques</button>
+                <button class="nav-btn" data-tab="upload" id="nav-upload">Upload Cheque</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- View Tab -->
+            <section id="view-tab" class="tab-content active">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="bank-search" placeholder="Type or drag bank name here..." autocomplete="off">
+                        <div id="suggestions" class="suggestions-list"></div>
+                    </div>
+                </div>
+                
+                <div class="viewer-container">
+                    <div class="viewer-header">
+                        <span id="bank-display-name">Select a Bank</span>
+                        <div class="viewer-controls">
+                            <button id="share-btn" class="icon-btn highlight" disabled title="Share Image"><span class="icon">🔗 Share Image</span></button>
+                            <button title="Print" id="print-btn" class="icon-btn"><span class="icon">🖨️</span></button>
+                            <button title="Download" id="download-btn" class="icon-btn"><span class="icon">⬇️</span></button>
+                        </div>
+                    </div>
+                    <div id="cheque-display" class="cheque-viewer">
+                        <div class="viewer-placeholder">
+                            <p>Search for a bank to see the cheque image</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="bank-badges" id="bank-badges">
+                    <!-- Quick bank selection badges -->
+                </div>
+                
+            </section>
+
+            <!-- Upload Tab -->
+            <section id="upload-tab" class="tab-content">
+                <div class="upload-card">
+                    <h2>Upload New Cheque</h2>
+                    <form id="upload-form">
+                        <div class="form-group">
+                            <label for="bank-name">Bank Name</label>
+                            <input type="text" id="bank-name-input" required placeholder="Enter Bank Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="cheque-image">Cheque Image</label>
+                            <div class="drop-zone" id="drop-zone">
+                                <span>Click or Drag & Drop Cheque Image</span>
+                                <input type="file" id="cheque-image-input" accept="image/*" hidden required>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Save Cheque</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
